@@ -129,6 +129,22 @@ h1, h2, h3 { line-height: 1.12; letter-spacing: -0.03em; }
 .empty-state p { color: var(--muted); margin: 0 0 22px; }
 
 
+.detail-wrap, .register-wrap { padding: 48px 0 76px; }
+
+.site-footer { background: #111111; color: #e7dddd; padding: 58px 0 24px; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 0.7fr 1fr; gap: 48px; }
+.footer-brand { color: #fff; }
+.site-footer h2 { color: #fff; font-size: 1rem; margin: 4px 0 16px; }
+.site-footer a:not(.brand) { display: block; margin: 9px 0; }
+.site-footer p { color: #c9b8b8; }
+.footer-bottom { border-top: 1px solid #332626; margin-top: 42px; padding-top: 20px; color: #a89292; font-size: 0.9rem; }
+.toast {
+  position: fixed; left: 50%; bottom: 26px; z-index: 100; transform: translateX(-50%);
+  background: var(--ink); color: #fff; border-radius: 999px; padding: 12px 20px;
+  box-shadow: var(--shadow); font-weight: 750; text-align: center; max-width: calc(100% - 32px);
+}
+
+
 @media (max-width: 720px) {
   .hero h1 { font-size: clamp(3.2rem, 14.5vw, 4.6rem); letter-spacing: 0; }
   .hero-panel { width: calc(100% - 10px); }

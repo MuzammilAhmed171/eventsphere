@@ -135,12 +135,36 @@
         </div>
       </section>
     </section>
+
+    <section class="view" id="detailView">
+      <div class="container detail-wrap" id="detailContent"></div>
+    </section>
+
+    <section class="view" id="registerView">
+      <div class="container register-wrap" id="registerContent"></div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>EventSphere sample project. Event data is for demonstration.</p>
+    <div class="container footer-grid">
+      <div>
+        <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">E</span><span>EventSphere</span></a>
+        <p>Discover events, check the details and register in minutes.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <a href="#home">Home</a>
+        <a href="#events">All events</a>
+        <a href="#categories">Categories</a>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <p>Frontend Developer Intern assessment project by Muzammil Ahmed.</p>
+      </div>
     </div>
+    <div class="container footer-bottom">EventSphere sample project. Event data is for demonstration.</div>
   </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>
