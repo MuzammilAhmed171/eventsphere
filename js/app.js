@@ -174,8 +174,23 @@ function syncFilterControls() {
   });
 }
 
+function filteredEvents() {
+  const keyword = state.search.trim().toLowerCase();
+  const result = EVENTS.filter((event) => {
+    const searchable = [event.title, event.category, event.city, event.venue, event.short, event.organizer]
+      .join(" ")
+      .toLowerCase();
+    return (!keyword || searchable.includes(keyword)) &&
+      (state.category === "All" || event.category === state.category) &&
+      (state.city === "All" || event.city === state.city) &&
+      (state.month === "All" || event.date.startsWith(state.month));
+  });
+
+  return result.sort((a, b) => new Date(a.date) - new Date(b.date));
+}
+
 function renderEvents() {
-  const events = EVENTS.filter((event) => state.category === "All" || event.category === state.category);
+  const events = filteredEvents();
   document.getElementById("eventsGrid").innerHTML = events.map(eventCard).join("");
   document.getElementById("emptyState").hidden = events.length !== 0;
   document.getElementById("eventsGrid").hidden = events.length === 0;
@@ -218,6 +233,23 @@ function route() {
 function bindControls() {
   document.getElementById("heroSearchForm").addEventListener("submit", (event) => {
     event.preventDefault();
+  });
+
+  document.getElementById("searchInput").addEventListener("input", (event) => {
+    state.search = event.target.value;
+    renderEvents();
+  });
+  document.getElementById("categorySelect").addEventListener("change", (event) => {
+    state.category = event.target.value;
+    renderEvents();
+  });
+  document.getElementById("citySelect").addEventListener("change", (event) => {
+    state.city = event.target.value;
+    renderEvents();
+  });
+  document.getElementById("monthSelect").addEventListener("change", (event) => {
+    state.month = event.target.value;
+    renderEvents();
   });
 
   window.addEventListener("hashchange", route);
