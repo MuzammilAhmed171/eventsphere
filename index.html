@@ -31,6 +31,29 @@
 
   <main>
     <section class="view active" id="homeView">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Karachi · Lahore · Hyderabad · Islamabad · Multan</p>
+            <h1>Something good is <span>always on.</span></h1>
+            <p class="hero-text">Gigs, food streets, workshops, matches and meetups. Find the plan, check the details, book your seat.</p>
+            <form class="hero-search" id="heroSearchForm">
+              <label class="sr-only" for="heroSearch">Search events</label>
+              <input id="heroSearch" type="search" placeholder="Try music, React or Karachi">
+              <button type="submit">Search events</button>
+            </form>
+            <div class="hero-stats" aria-label="EventSphere summary">
+              <div><strong id="eventCount">10</strong><span>Events listed</span></div>
+              <div><strong>6</strong><span>Categories</span></div>
+              <div><strong>5</strong><span>Cities</span></div>
+            </div>
+          </div>
+          <div class="hero-panel" aria-label="Featured event preview">
+            <p class="panel-label">This week in Karachi</p><p class="poster-note">see you near the stage</p>
+            <div id="heroFeatured"></div>
+          </div>
+        </div>
+      </section>
     </section>
   </main>
 
