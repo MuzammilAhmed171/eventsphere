@@ -192,6 +192,15 @@ h1, h2, h3 { line-height: 1.12; letter-spacing: -0.03em; }
 .detail-facts .primary-button { width: 100%; margin-top: 22px; }
 
 
+.register-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 34px; align-items: start; }
+.register-summary, .form-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.register-summary .event-art { height: 210px; }
+.register-summary-copy, .form-card { padding: 30px; }
+.register-summary h1 { margin: 8px 0 14px; font-size: 2rem; }
+.register-summary p { color: var(--muted); }
+.form-card h2 { margin: 0 0 8px; font-size: 2rem; }
+.form-card > p { color: var(--muted); margin: 0 0 12px; }
+
 @media (max-width: 720px) {
   .hero h1 { font-size: clamp(3.2rem, 14.5vw, 4.6rem); letter-spacing: 0; }
   .hero-panel { width: calc(100% - 10px); }

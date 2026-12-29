@@ -262,6 +262,65 @@ function renderDetail(id) {
     </article>`;
 }
 
+function renderRegister(id) {
+  const event = findEvent(id);
+  const content = document.getElementById("registerContent");
+
+  if (!event) {
+    content.innerHTML = `
+      <div class="empty-state">
+        <h1>Event not found</h1>
+        <p>Choose an event before registering.</p>
+        <a class="primary-button" href="#events">View events</a>
+      </div>`;
+    return;
+  }
+
+  content.innerHTML = `
+    <a class="back-link" href="#event/${event.id}">Back to event details</a>
+    <div class="register-grid">
+      <aside class="register-summary">
+        ${eventArt(event)}
+        <div class="register-summary-copy">
+          <span class="category-label">${escapeHtml(event.category)} in ${escapeHtml(event.city)}</span>
+          <h1>${escapeHtml(event.title)}</h1>
+          <p>${formatDate(event.date)} at ${escapeHtml(event.time)}</p>
+          <p>${escapeHtml(event.venue.trim())}</p>
+          <p><strong>${formatPrice(event.price)}</strong> per person. ${event.seats} seats left.</p>
+        </div>
+      </aside>
+      <section class="form-card" id="formCard">
+        <h2>Register</h2>
+        <p>Fill in your details. This sample form validates the information in your browser and does not send it to a server.</p>
+        <form id="registrationForm" novalidate>
+          <div class="form-field">
+            <label for="fullName">Full name</label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name" placeholder="Your full name">
+            <small></small>
+          </div>
+          <div class="form-field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com">
+            <small></small>
+          </div>
+          <div class="form-field">
+            <label for="phone">WhatsApp number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+92 300 1234567">
+            <small></small>
+          </div>
+          <button class="primary-button" type="submit">Complete registration</button>
+        </form>
+      </section>
+    </div>`;
+
+  const form = document.getElementById("registrationForm");
+
+  form.addEventListener("submit", (submitEvent) => {
+    submitEvent.preventDefault();
+    showToast("Registration form is ready.");
+  });
+}
+
 function setActiveView(name) {
   Object.entries(views).forEach(([key, view]) => {
     view.classList.toggle("active", key === name);
@@ -284,6 +343,10 @@ function route() {
   } else if (page === "event") {
     setActiveView("detail");
     renderDetail(id);
+    window.scrollTo({ top: 0 });
+  } else if (page === "register") {
+    setActiveView("register");
+    renderRegister(id);
     window.scrollTo({ top: 0 });
   } else {
     setActiveView("home");
