@@ -47,7 +47,7 @@ function eventArt(event, extraClass) {
   const parts = dateParts(event.date);
   return `
     <div class="event-art ${extraClass || ""}" style="background:${event.color}">
-      <img src="${escapeHtml(event.image.replace("assets/events/", "images/"))}" alt="${escapeHtml(event.imageAlt)}" loading="lazy">
+      <img src="${escapeHtml(event.image)}" alt="${escapeHtml(event.imageAlt)}" loading="lazy">
       <span class="date-badge"><strong>${parts.day}</strong><span>${parts.month}</span></span>
     </div>`;
 }
@@ -74,3 +74,86 @@ function eventCard(event) {
       </div>
     </article>`;
 }
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.hidden = false;
+  window.clearTimeout(showToast.timer);
+  showToast.timer = window.setTimeout(() => {
+    toast.hidden = true;
+  }, 3200);
+}
+
+function renderHome() {
+  document.getElementById("eventCount").textContent = EVENTS.length;
+
+  const heroEvent = EVENTS.find((event) => event.featured) || EVENTS[0];
+  document.getElementById("heroFeatured").innerHTML = `
+    <article class="hero-event">
+      ${eventArt(heroEvent)}
+      <div class="hero-event-copy">
+        <span class="category-label">${escapeHtml(heroEvent.category)} in ${escapeHtml(heroEvent.city)}</span>
+        <h2>${escapeHtml(heroEvent.title)}</h2>
+        <p>${formatDate(heroEvent.date)} at ${escapeHtml(heroEvent.time)}</p>
+        <a class="primary-button" href="#event/${heroEvent.id}">Open event</a>
+      </div>
+    </article>`;
+
+  document.getElementById("categoryGrid").innerHTML = CATEGORIES.map((category, index) => {
+    const count = EVENTS.filter((event) => event.category === category).length;
+    return `
+      <button class="category-card" type="button" data-category="${escapeHtml(category)}">
+        <span class="category-number">0${index + 1}</span>
+        <span class="category-copy"><strong>${escapeHtml(category)}</strong><span>${count} ${count === 1 ? "event" : "events"} listed</span></span>
+        <span class="category-arrow" aria-hidden="true">↗</span>
+      </button>`;
+  }).join("");
+
+  document.getElementById("featuredGrid").innerHTML = EVENTS
+    .filter((event) => event.featured)
+    .map(eventCard)
+    .join("");
+}
+
+function setActiveView(name) {
+  Object.entries(views).forEach(([key, view]) => {
+    view.classList.toggle("active", key === name);
+  });
+  document.querySelectorAll(".main-nav a").forEach((link) => {
+    const target = link.getAttribute("href").replace("#", "");
+    link.classList.toggle("active", target === name || (name === "home" && target === "home"));
+  });
+  document.getElementById("mainNav").classList.remove("open");
+  document.getElementById("menuButton").setAttribute("aria-expanded", "false");
+}
+
+function route() {
+  const hash = window.location.hash.replace("#", "") || "home";
+  const [page, id] = hash.split("/");
+
+  if (page === "events") {
+    setActiveView("events");
+  } else {
+    setActiveView("home");
+    if (page === "categories" || page === "about") {
+      window.setTimeout(() => {
+        document.getElementById(page).scrollIntoView({ behavior: "smooth" });
+      }, 30);
+    } else {
+      window.scrollTo({ top: 0 });
+    }
+  }
+}
+
+function bindControls() {
+  document.getElementById("heroSearchForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+  });
+
+  window.addEventListener("hashchange", route);
+}
+
+bindControls();
+renderHome();
+route();
