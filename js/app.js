@@ -417,6 +417,12 @@ function route() {
 }
 
 function bindControls() {
+  document.getElementById("menuButton").addEventListener("click", () => {
+    const nav = document.getElementById("mainNav");
+    const open = nav.classList.toggle("open");
+    document.getElementById("menuButton").setAttribute("aria-expanded", String(open));
+  });
+
   document.getElementById("heroSearchForm").addEventListener("submit", (event) => {
     event.preventDefault();
     state.search = document.getElementById("heroSearch").value;
@@ -440,15 +446,12 @@ function bindControls() {
     state.month = event.target.value;
     renderEvents();
   });
-
   document.getElementById("sortSelect").addEventListener("change", (event) => {
     state.sort = event.target.value;
     renderEvents();
   });
-
   document.getElementById("clearFilters").addEventListener("click", clearFilters);
   document.getElementById("emptyClear").addEventListener("click", clearFilters);
-
   window.addEventListener("hashchange", route);
 }
 
