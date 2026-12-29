@@ -274,7 +274,7 @@ function validateRegistration(form) {
   const name = form.elements.fullName;
   const email = form.elements.email;
   const phone = form.elements.phone;
-  const cleanPhone = phone.value;
+  const cleanPhone = phone.value.replace(/[\s()-]/g, "");
 
   const checks = [
     fieldError(name, name.value.trim().length >= 3 ? "" : "Enter your full name."),
@@ -339,6 +339,11 @@ function renderRegister(id) {
     </div>`;
 
   const form = document.getElementById("registrationForm");
+  form.addEventListener("input", (inputEvent) => {
+    if (inputEvent.target.closest(".form-field.invalid")) {
+      validateRegistration(form);
+    }
+  });
 
   form.addEventListener("submit", (submitEvent) => {
     submitEvent.preventDefault();
