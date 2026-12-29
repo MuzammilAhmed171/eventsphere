@@ -110,10 +110,27 @@ function renderHome() {
       </button>`;
   }).join("");
 
+  document.querySelectorAll("[data-category]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.category = button.dataset.category;
+      window.location.hash = "events";
+      renderEvents();
+    });
+  });
+
   document.getElementById("featuredGrid").innerHTML = EVENTS
     .filter((event) => event.featured)
     .map(eventCard)
     .join("");
+}
+
+function renderEvents() {
+  const events = EVENTS.filter((event) => state.category === "All" || event.category === state.category);
+  document.getElementById("eventsGrid").innerHTML = events.map(eventCard).join("");
+  document.getElementById("emptyState").hidden = events.length !== 0;
+  document.getElementById("eventsGrid").hidden = events.length === 0;
+  document.getElementById("resultsText").textContent =
+    events.length === 1 ? "1 event found" : events.length + " events found";
 }
 
 function setActiveView(name) {
@@ -134,6 +151,7 @@ function route() {
 
   if (page === "events") {
     setActiveView("events");
+    renderEvents();
   } else {
     setActiveView("home");
     if (page === "categories" || page === "about") {
@@ -156,4 +174,5 @@ function bindControls() {
 
 bindControls();
 renderHome();
+renderEvents();
 route();
