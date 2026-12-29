@@ -214,6 +214,54 @@ function clearFilters() {
   renderEvents();
 }
 
+function findEvent(id) {
+  return EVENTS.find((event) => event.id === Number(id));
+}
+
+function renderDetail(id) {
+  const event = findEvent(id);
+  const content = document.getElementById("detailContent");
+
+  if (!event) {
+    content.innerHTML = `
+      <div class="empty-state">
+        <h1>Event not found</h1>
+        <p>This event may have been removed.</p>
+        <a class="primary-button" href="#events">Back to events</a>
+      </div>`;
+    return;
+  }
+
+  content.innerHTML = `
+    <a class="back-link" href="#events">Back to all events</a>
+    <article class="detail-card">
+      ${eventArt(event, "detail-art")}
+      <div class="detail-grid">
+        <div>
+          <span class="category-label">${escapeHtml(event.category)}</span>
+          <h1>${escapeHtml(event.title)}</h1>
+          <p class="lead">${escapeHtml(event.short)}</p>
+          <h2>About this event</h2>
+          <p>${escapeHtml(event.description)}</p>
+          <h2>Who should attend</h2>
+          <p>${escapeHtml(event.audience)}</p>
+        </div>
+        <aside class="detail-facts">
+          <h2>Event details</h2>
+          <div class="fact"><span>Date</span><strong>${formatDate(event.date)}</strong></div>
+          <div class="fact"><span>Time</span><strong>${escapeHtml(event.time)}</strong></div>
+          <div class="fact"><span>Venue</span><strong>${escapeHtml(event.venue.trim())}, ${escapeHtml(event.city)}</strong></div>
+          <div class="fact"><span>Organizer</span><strong>${escapeHtml(event.organizer)}</strong></div>
+          <div class="fact"><span>Ticket</span><strong>${formatPrice(event.price)}</strong></div>
+          <div class="fact"><span>Availability</span><strong>${event.seats} seats left</strong></div>
+          <a class="primary-button" href="#register/${event.id}" style="display:block;text-align:center">
+            Register for this event
+          </a>
+        </aside>
+      </div>
+    </article>`;
+}
+
 function setActiveView(name) {
   Object.entries(views).forEach(([key, view]) => {
     view.classList.toggle("active", key === name);
@@ -233,6 +281,10 @@ function route() {
   if (page === "events") {
     setActiveView("events");
     renderEvents();
+  } else if (page === "event") {
+    setActiveView("detail");
+    renderDetail(id);
+    window.scrollTo({ top: 0 });
   } else {
     setActiveView("home");
     if (page === "categories" || page === "about") {
