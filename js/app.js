@@ -262,6 +262,31 @@ function renderDetail(id) {
     </article>`;
 }
 
+function fieldError(input, message) {
+  const field = input.closest(".form-field");
+  field.classList.toggle("invalid", Boolean(message));
+  field.querySelector("small").textContent = message;
+  input.setAttribute("aria-invalid", message ? "true" : "false");
+  return !message;
+}
+
+function validateRegistration(form) {
+  const name = form.elements.fullName;
+  const email = form.elements.email;
+  const phone = form.elements.phone;
+  const cleanPhone = phone.value;
+
+  const checks = [
+    fieldError(name, name.value.trim().length >= 3 ? "" : "Enter your full name."),
+    fieldError(email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) ? "" : "Enter a valid email address."),
+    fieldError(phone, /^\+?[0-9]{10,15}$/.test(cleanPhone) ? "" : "Enter a valid phone number with country code.")
+  ];
+
+  const firstInvalid = form.querySelector(".form-field.invalid input");
+  if (firstInvalid) firstInvalid.focus();
+  return checks.every(Boolean);
+}
+
 function renderRegister(id) {
   const event = findEvent(id);
   const content = document.getElementById("registerContent");
@@ -317,7 +342,11 @@ function renderRegister(id) {
 
   form.addEventListener("submit", (submitEvent) => {
     submitEvent.preventDefault();
-    showToast("Registration form is ready.");
+    if (!validateRegistration(form)) {
+      showToast("Please fix the highlighted fields.");
+      return;
+    }
+    showToast("Details look good.");
   });
 }
 

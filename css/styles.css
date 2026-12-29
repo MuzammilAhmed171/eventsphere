@@ -200,6 +200,10 @@ h1, h2, h3 { line-height: 1.12; letter-spacing: -0.03em; }
 .register-summary p { color: var(--muted); }
 .form-card h2 { margin: 0 0 8px; font-size: 2rem; }
 .form-card > p { color: var(--muted); margin: 0 0 12px; }
+.form-field small { display: none; color: var(--danger); margin-top: 6px; font-weight: 650; }
+.form-field.invalid input { border-color: var(--danger); box-shadow: 0 0 0 3px rgba(185,28,28,0.12); }
+.form-field.invalid small { display: block; }
+.form-card .primary-button { width: 100%; margin-top: 26px; }
 
 @media (max-width: 720px) {
   .hero h1 { font-size: clamp(3.2rem, 14.5vw, 4.6rem); letter-spacing: 0; }
