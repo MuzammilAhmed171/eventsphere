@@ -351,7 +351,26 @@ function renderRegister(id) {
       showToast("Please fix the highlighted fields.");
       return;
     }
-    showToast("Details look good.");
+
+    const name = form.elements.fullName.value.trim();
+    if (event.seats > 0) {
+      event.seats -= 1;
+    }
+
+    document.getElementById("formCard").innerHTML = `
+      <div class="success-box">
+        <span class="success-mark" aria-hidden="true">✓</span>
+        <h2>Registration complete</h2>
+        <p>Thank you, ${escapeHtml(name)}. Your place for ${escapeHtml(event.title)} has been recorded in this sample project.</p>
+        <p>${formatDate(event.date)} at ${escapeHtml(event.time)}, ${escapeHtml(event.venue.trim())}, ${escapeHtml(event.city)}.</p>
+        <div class="success-actions">
+          <a class="primary-button" href="#event/${event.id}">View event</a>
+          <a class="secondary-button" href="#events">Browse more events</a>
+        </div>
+      </div>`;
+    showToast("Registration complete.");
+    renderHome();
+    renderEvents();
   });
 }
 
