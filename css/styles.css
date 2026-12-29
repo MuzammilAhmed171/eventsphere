@@ -78,6 +78,30 @@ h1, h2, h3 { line-height: 1.12; letter-spacing: -0.03em; }
 .hero-event-copy p { color: var(--muted); margin: 0 0 18px; }
 
 
+.section { padding: 72px 0; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+.section-heading h2, .about-band h2 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); }
+.text-link { color: var(--primary); font-weight: 800; border-bottom: 2px solid var(--accent); }
+.category-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.category-card {
+  min-height: 132px; border: 1px solid var(--line); border-radius: 16px; background: #fff;
+  padding: 20px; text-align: left; display: flex; flex-direction: column; justify-content: space-between;
+}
+.category-card:hover { border-color: #0a0a0a; box-shadow: 0 10px 0 var(--primary); transform: translateY(-2px); }
+.category-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--soft); color: var(--primary); font-weight: 900; }
+.category-card strong { font-size: 1.05rem; }
+.category-card span:last-child { color: var(--muted); font-size: 0.9rem; }
+
+
+.about-band { background: var(--primary); color: #fff; padding: 72px 0; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.about-grid p:last-child { color: #ffffff; font-size: 1.08rem; margin: 0; }
+
+
+.ticker { overflow: hidden; background: var(--primary); color: #ffffff; }
+.ticker div { width: max-content; padding: 11px 0; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.ticker span { color: #0a0a0a; margin: 0 18px; }
+
 @media (max-width: 720px) {
   .hero h1 { font-size: clamp(3.2rem, 14.5vw, 4.6rem); letter-spacing: 0; }
   .hero-panel { width: calc(100% - 10px); }
