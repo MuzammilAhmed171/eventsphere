@@ -3,7 +3,8 @@ const state = {
   category: "All",
   city: "All",
   month: "All",
-  sort: "date"
+  sort: "date",
+  registeredEventIds: new Set()
 };
 
 const views = {
@@ -232,6 +233,7 @@ function renderDetail(id) {
     return;
   }
 
+  const registered = state.registeredEventIds.has(event.id);
   content.innerHTML = `
     <a class="back-link" href="#events">Back to all events</a>
     <article class="detail-card">
@@ -255,7 +257,7 @@ function renderDetail(id) {
           <div class="fact"><span>Ticket</span><strong>${formatPrice(event.price)}</strong></div>
           <div class="fact"><span>Availability</span><strong>${event.seats} seats left</strong></div>
           <a class="primary-button" href="#register/${event.id}" style="display:block;text-align:center">
-            Register for this event
+            ${registered ? "Register another person" : "Register for this event"}
           </a>
         </aside>
       </div>
@@ -353,8 +355,9 @@ function renderRegister(id) {
     }
 
     const name = form.elements.fullName.value.trim();
-    if (event.seats > 0) {
+    if (!state.registeredEventIds.has(event.id) && event.seats > 0) {
       event.seats -= 1;
+      state.registeredEventIds.add(event.id);
     }
 
     document.getElementById("formCard").innerHTML = `
