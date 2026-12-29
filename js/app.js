@@ -113,6 +113,7 @@ function renderHome() {
   document.querySelectorAll("[data-category]").forEach((button) => {
     button.addEventListener("click", () => {
       state.category = button.dataset.category;
+      syncFilterControls();
       window.location.hash = "events";
       renderEvents();
     });
@@ -124,6 +125,55 @@ function renderHome() {
     .join("");
 }
 
+function buildFilterOptions() {
+  const categorySelect = document.getElementById("categorySelect");
+  const citySelect = document.getElementById("citySelect");
+  const monthSelect = document.getElementById("monthSelect");
+  const cities = [...new Set(EVENTS.map((event) => event.city))].sort();
+  const months = [...new Set(EVENTS.map((event) => event.date.slice(0, 7)))].sort();
+
+  categorySelect.innerHTML = ["All", ...CATEGORIES]
+    .map((category) => `<option value="${escapeHtml(category)}">${category === "All" ? "All categories" : escapeHtml(category)}</option>`)
+    .join("");
+
+  citySelect.innerHTML = ["All", ...cities]
+    .map((city) => `<option value="${escapeHtml(city)}">${city === "All" ? "All cities" : escapeHtml(city)}</option>`)
+    .join("");
+
+  monthSelect.innerHTML = ["All", ...months]
+    .map((month) => {
+      const label = month === "All"
+        ? "All months"
+        : new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric" })
+            .format(new Date(month + "-01T12:00:00"));
+      return `<option value="${escapeHtml(month)}">${escapeHtml(label)}</option>`;
+    })
+    .join("");
+
+  document.getElementById("categoryPills").innerHTML = ["All", ...CATEGORIES]
+    .map((category) => `<button class="pill" type="button" data-pill="${escapeHtml(category)}">${escapeHtml(category)}</button>`)
+    .join("");
+
+  document.querySelectorAll("[data-pill]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.category = button.dataset.pill;
+      syncFilterControls();
+      renderEvents();
+    });
+  });
+}
+
+function syncFilterControls() {
+  document.getElementById("searchInput").value = state.search;
+  document.getElementById("categorySelect").value = state.category;
+  document.getElementById("citySelect").value = state.city;
+  document.getElementById("monthSelect").value = state.month;
+  document.getElementById("sortSelect").value = state.sort;
+  document.querySelectorAll("[data-pill]").forEach((button) => {
+    button.classList.toggle("active", button.dataset.pill === state.category);
+  });
+}
+
 function renderEvents() {
   const events = EVENTS.filter((event) => state.category === "All" || event.category === state.category);
   document.getElementById("eventsGrid").innerHTML = events.map(eventCard).join("");
@@ -131,6 +181,7 @@ function renderEvents() {
   document.getElementById("eventsGrid").hidden = events.length === 0;
   document.getElementById("resultsText").textContent =
     events.length === 1 ? "1 event found" : events.length + " events found";
+  syncFilterControls();
 }
 
 function setActiveView(name) {
@@ -172,6 +223,7 @@ function bindControls() {
   window.addEventListener("hashchange", route);
 }
 
+buildFilterOptions();
 bindControls();
 renderHome();
 renderEvents();
