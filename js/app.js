@@ -197,11 +197,21 @@ function filteredEvents() {
 function renderEvents() {
   const events = filteredEvents();
   document.getElementById("eventsGrid").innerHTML = events.map(eventCard).join("");
-  document.getElementById("emptyState").hidden = false;
+  document.getElementById("emptyState").hidden = events.length !== 0;
   document.getElementById("eventsGrid").hidden = events.length === 0;
   document.getElementById("resultsText").textContent =
     events.length === 1 ? "1 event found" : events.length + " events found";
   syncFilterControls();
+}
+
+function clearFilters() {
+  state.search = "";
+  state.category = "All";
+  state.city = "All";
+  state.month = "All";
+  state.sort = "date";
+  document.getElementById("heroSearch").value = "";
+  renderEvents();
 }
 
 function setActiveView(name) {
@@ -238,6 +248,9 @@ function route() {
 function bindControls() {
   document.getElementById("heroSearchForm").addEventListener("submit", (event) => {
     event.preventDefault();
+    state.search = document.getElementById("heroSearch").value;
+    window.location.hash = "events";
+    renderEvents();
   });
 
   document.getElementById("searchInput").addEventListener("input", (event) => {
@@ -261,6 +274,9 @@ function bindControls() {
     state.sort = event.target.value;
     renderEvents();
   });
+
+  document.getElementById("clearFilters").addEventListener("click", clearFilters);
+  document.getElementById("emptyClear").addEventListener("click", clearFilters);
 
   window.addEventListener("hashchange", route);
 }
