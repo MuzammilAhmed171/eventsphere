@@ -186,13 +186,18 @@ function filteredEvents() {
       (state.month === "All" || event.date.startsWith(state.month));
   });
 
-  return result.sort((a, b) => new Date(a.date) - new Date(b.date));
+  return result.sort((a, b) => {
+    if (state.sort === "price-low") return a.price - b.price;
+    if (state.sort === "price-high") return b.price - a.price;
+    if (state.sort === "seats") return b.seats - a.seats;
+    return new Date(a.date) - new Date(b.date);
+  });
 }
 
 function renderEvents() {
   const events = filteredEvents();
   document.getElementById("eventsGrid").innerHTML = events.map(eventCard).join("");
-  document.getElementById("emptyState").hidden = events.length !== 0;
+  document.getElementById("emptyState").hidden = false;
   document.getElementById("eventsGrid").hidden = events.length === 0;
   document.getElementById("resultsText").textContent =
     events.length === 1 ? "1 event found" : events.length + " events found";
@@ -249,6 +254,11 @@ function bindControls() {
   });
   document.getElementById("monthSelect").addEventListener("change", (event) => {
     state.month = event.target.value;
+    renderEvents();
+  });
+
+  document.getElementById("sortSelect").addEventListener("change", (event) => {
+    state.sort = event.target.value;
     renderEvents();
   });
 
