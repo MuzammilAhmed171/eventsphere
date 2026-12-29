@@ -102,6 +102,33 @@ h1, h2, h3 { line-height: 1.12; letter-spacing: -0.03em; }
 .ticker div { width: max-content; padding: 11px 0; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
 .ticker span { color: #0a0a0a; margin: 0 18px; }
 
+.page-hero { background: #0a0a0a; color: #ffffff; border-bottom: 6px solid var(--primary); padding: 58px 0; }
+.page-hero .eyebrow { color: #ff2a22; }
+.page-hero h1 { margin: 0 0 14px; font-size: clamp(2.4rem, 5vw, 4rem); }
+.page-hero p:last-child { color: #d8d8d8; max-width: 680px; margin: 0; font-size: 1.08rem; }
+.events-layout { display: grid; grid-template-columns: 280px 1fr; gap: 34px; align-items: start; }
+.filter-panel { position: sticky; top: 96px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+.filter-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.filter-title h2 { margin: 0; font-size: 1.35rem; }
+.clear-button { border: 0; background: transparent; color: var(--primary); font-weight: 800; padding: 6px; }
+.filter-panel label, .form-field label { display: block; margin: 20px 0 7px; font-weight: 750; }
+.filter-panel input, .filter-panel select, .form-field input {
+  width: 100%; border: 1px solid #d8c2c2; border-radius: 10px; background: #fff;
+  padding: 12px 13px; outline: none;
+}
+.filter-panel input:focus, .filter-panel select:focus, .form-field input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(225,6,0,0.16); }
+.category-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.pill { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 12px; font-weight: 700; }
+.pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.results-bar { display: flex; justify-content: space-between; margin-bottom: 18px; color: var(--muted); font-weight: 700; }
+.results-bar p { margin: 0; }
+.list-grid { grid-template-columns: repeat(2, 1fr); }
+.empty-state { text-align: center; background: #fff; border: 1px dashed #d6aaaa; border-radius: 18px; padding: 64px 24px; }
+.empty-mark { width: 58px; height: 58px; display: grid; place-items: center; margin: 0 auto 18px; border-radius: 50%; background: var(--soft); color: var(--primary); font-size: 1.6rem; font-weight: 900; }
+.empty-state h2 { margin: 0 0 8px; }
+.empty-state p { color: var(--muted); margin: 0 0 22px; }
+
+
 @media (max-width: 720px) {
   .hero h1 { font-size: clamp(3.2rem, 14.5vw, 4.6rem); letter-spacing: 0; }
   .hero-panel { width: calc(100% - 10px); }

@@ -87,6 +87,54 @@
         </div>
       </section>
     </section>
+
+    <section class="view" id="eventsView">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow">Explore</p>
+          <h1>Upcoming events</h1>
+          <p>Search and filter the list. Open any event to see the venue, schedule and registration form.</p>
+        </div>
+      </section>
+
+      <section class="section container events-layout">
+        <aside class="filter-panel" aria-label="Event filters">
+          <div class="filter-title">
+            <h2>Filters</h2>
+            <button class="clear-button" id="clearFilters" type="button">Clear all</button>
+          </div>
+          <label for="searchInput">Search</label>
+          <input id="searchInput" type="search" placeholder="Name, venue or keyword">
+          <label for="categorySelect">Category</label>
+          <select id="categorySelect"></select>
+          <label for="citySelect">City</label>
+          <select id="citySelect"></select>
+          <label for="monthSelect">Month</label>
+          <select id="monthSelect"></select>
+          <label for="sortSelect">Sort by</label>
+          <select id="sortSelect">
+            <option value="date">Date, soonest first</option>
+            <option value="price-low">Price, low to high</option>
+            <option value="price-high">Price, high to low</option>
+            <option value="seats">Seats remaining</option>
+          </select>
+          <div class="category-pills" id="categoryPills" aria-label="Quick category filters"></div>
+        </aside>
+
+        <div>
+          <div class="results-bar">
+            <p id="resultsText" aria-live="polite"></p>
+          </div>
+          <div class="event-grid list-grid" id="eventsGrid"></div>
+          <div class="empty-state" id="emptyState" hidden>
+            <span class="empty-mark" aria-hidden="true">?</span>
+            <h2>No events found</h2>
+            <p>Try another keyword, category or city.</p>
+            <button id="emptyClear" type="button">Clear filters</button>
+          </div>
+        </div>
+      </section>
+    </section>
   </main>
 
   <footer class="site-footer">
